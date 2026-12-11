@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNA SONG STUDIO - จากเพลงในหัว สู่ MV พร้อมลง</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Noto Sans Thai',system-ui,sans-serif}
+body{background:#0a0a12;color:#fff;min-height:100vh}
+header{max-width:1100px;margin:auto;padding:16px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px} .logo span{color:#a855f7}
+.tabs{display:flex;gap:8px;background:#1a1a2e;padding:5px;border-radius:999px}
+.tabs button{border:none;padding:8px 14px;border-radius:999px;background:transparent;color:#ccc;cursor:pointer;font-weight:700}
+.tabs button.active{background:#fff;color:#111}
+.hero{max-width:1100px;margin:auto;padding:28px 16px 10px;text-align:center}
+.hero h1{font-size:32px;line-height:1.3}
+.hero h1 span{background:linear-gradient(90deg,#a855f7,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;margin-top:10px;font-size:15px}
+.steps{max-width:1100px;margin:18px auto;display:flex;gap:10px;padding:0 16px;flex-wrap:wrap;justify-content:center}
+.steps div{background:#1a1a2e;border:1px solid #333;padding:10px 14px;border-radius:999px;font-size:13px}
+.cards{max-width:1100px;margin:18px auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}.hero h1{font-size:26px}}
+.card{border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.card.purple{background:linear-gradient(160deg,#2e1065,#7c3aed);border:1px solid #a855f7}
+.card.blue{background:linear-gradient(160deg,#0e7490,#06b6d4);border:1px solid #22d3ee}
+.card h2{font-size:20px} .card p{font-size:13px;color:#e5e5e5;margin:8px 0 12px;line-height:1.6}
+.card ul{list-style:none;font-size:13px;line-height:2}
+.btn{display:block;text-align:center;background:#fff;color:#111;padding:12px;border-radius:12px;font-weight:800;text-decoration:none;margin-top:14px}
+.btn-outline{display:block;text-align:center;background:transparent;color:#fff;border:1px solid #fff;padding:10px;border-radius:12px;font-weight:700;text-decoration:none;margin-top:8px;font-size:13px}
+.viewer{max-width:1100px;margin:16px auto;padding:0 16px 30px}
+.viewer iframe{width:100%;height:750px;border:1px solid #333;border-radius:16px;background:#fff}
+.note{text-align:center;color:#888;font-size:12px;padding:0 16px 20px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎵 DNA <span>SONG STUDIO</span></div>
+  <div class="tabs">
+    <button id="tab1" class="active" onclick="showApp('dna')">DNA SONG AI</button>
+    <button id="tab2" onclick="showApp('mv')">MAKE MV LYRIC</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>จากเพลงในหัว<br><span>สู่ MV พร้อมลงในที่เดียว</span></h1>
+  <p>ไม่ต้องจ่าย Suno Pro • ไม่ต้องโหลดไฟล์ • ใช้ฟรีบนคอมได้เลย</p>
+  <div class="steps">
+    <div>1️⃣ ถอด DNA เพลง</div>
+    <div>2️⃣ สร้างเพลงใน Suno</div>
+    <div>3️⃣ อัดเสียง + ทำ MV</div>
+  </div>
+</div>
+
+<div class="cards">
+  <!-- การ์ดซ้าย -->
+  <div class="card purple">
+    <h2>🧬 DNA SONG AI</h2>
+    <p><b>ต้นน้ำ - คิดเพลง</b><br>ถอด DNA เพลงที่ชอบ แล้วสร้าง Prompt สำหรับ Suno ให้ได้เพลงสไตล์ตัวเอง</p>
+    <ul>
+      <li>✅ ถอด DNA เพลง / ศิลปิน</li>
+      <li>✅ ออกแบบสไตล์ + เนื้อร้อง</li>
+      <li>✅ สร้าง Prompt Suno พร้อมก๊อป</li>
+    </ul>
+    <a class="btn" href="https://sakol10240-commits.github.io/DNA-SONG-AI/" target="_blank">เริ่มสร้างเพลง AI →</a>
+    <a class="btn-outline" href="#" onclick="showApp('dna'); return false;">เปิดในหน้านี้</a>
+  </div>
+
+  <!-- การ์ดขวา -->
+  <div class="card blue">
+    <h2>🎬 MAKE MV LYRIC</h2>
+    <p><b>ปลายน้ำ - ทำ MV</b><br>เอาเพลงจาก Suno มาทำ MV เนื้อร้องซิงก์อัตโนมัติ ส่งออก MP4 1080p</p>
+    <ul>
+      <li>✅ วางลิงก์ Suno / อัดเสียงได้เลย</li>
+      <li>✅ ซิงก์เนื้อร้องอัตโนมัติ</li>
+      <li>✅ ใส่ภาพ 5 รูป + ส่งออก MP4</li>
+    </ul>
+    <a class="btn" href="https://sakol10240-commits.github.io/MAKE-MV-LYRIC/" target="_blank">เริ่มทำ MV เลย →</a>
+    <a class="btn-outline" href="#" onclick="showApp('mv'); return false;">เปิดในหน้านี้</a>
+  </div>
+</div>
+
+<!-- ตัวแสดงแอพในหน้าเดียว -->
+<div class="viewer">
+  <iframe id="appFrame" src="https://sakol10240-commits.github.io/DNA-SONG-AI/"></iframe>
+</div>
+
+<p class="note">
+  วิธีใช้บนคอม: สร้างเพลงใน DNA SONG AI → เอา Prompt ไปวางใน Suno → เปิดเพลงใน Suno → กลับมาที่ MAKE MV LYRIC กด "อัดเสียงจาก Suno" → ทำ MV<br>
+  ลิงก์เดียวจบ: <b>sakol10240-commits.github.io/DNA-SONG-STUDIO/</b>
+</p>
+
+<script>
+function showApp(which){
+  const frame = document.getElementById('appFrame');
+  const t1 = document.getElementById('tab1');
+  const t2 = document.getElementById('tab2');
+  if(which === 'dna'){
+    frame.src = 'https://sakol10240-commits.github.io/DNA-SONG-AI/';
+    t1.classList.add('active'); t2.classList.remove('active');
+  } else {
+    frame.src = 'https://sakol10240-commits.github.io/MAKE-MV-LYRIC/';
+    t2.classList.add('active'); t1.classList.remove('active');
+  }
+  frame.scrollIntoView({behavior:'smooth', block:'start'});
+}
+</script>
+</body>
+</html>
